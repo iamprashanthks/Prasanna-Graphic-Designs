@@ -19,33 +19,41 @@ import { TemplatesSection } from './components/TemplatesSection';
 import type { GalleryItem } from './data/gallery';
 import { nicheTabs, type TemplateNiche, type TemplateProduct } from './data/templates';
 
-function parseRouteHash(hash: string): {
+function parseRoutePath(pathname: string, hash = ''): {
   section?: NavSectionId;
   niche?: TemplateNiche;
+  normalizedPath?: string;
 } {
-  const cleaned = hash.replace(/^#/, '').toLowerCase();
-  if (!cleaned || cleaned === '/' || cleaned === '/home' || cleaned === 'home') {
-    return { section: 'home' };
+  // Support legacy hash links (e.g. /#/gallery) and normalize them to clean paths
+  const raw = hash ? hash.replace(/^#/, '') : pathname;
+  const cleaned = raw.replace(/\/+$/, '').toLowerCase() || '/';
+
+  if (cleaned === '/' || cleaned === '/home' || cleaned === 'home') {
+    return { section: 'home', normalizedPath: '/' };
   }
   if (cleaned === '/websites' || cleaned === 'websites') {
-    return { section: 'templates', niche: 'websites' };
+    return { section: 'templates', niche: 'websites', normalizedPath: '/websites' };
   }
   if (cleaned.startsWith('/templates/')) {
     const slugNiche = cleaned.replace('/templates/', '') as TemplateNiche;
-    const valid = nicheTabs.some((t) => t.id === slugNiche);
-    return { section: 'templates', niche: valid ? slugNiche : 'all' };
+    const matchedTab = nicheTabs.find((t) => t.id === slugNiche);
+    return {
+      section: 'templates',
+      niche: matchedTab ? matchedTab.id : 'all',
+      normalizedPath: matchedTab ? matchedTab.slug : '/templates',
+    };
   }
   if (cleaned === '/templates' || cleaned === 'templates') {
-    return { section: 'templates', niche: 'all' };
+    return { section: 'templates', niche: 'all', normalizedPath: '/templates' };
   }
   if (cleaned === '/projects' || cleaned === 'projects') {
-    return { section: 'projects' };
+    return { section: 'projects', normalizedPath: '/projects' };
   }
   if (cleaned === '/gallery' || cleaned === 'gallery') {
-    return { section: 'gallery' };
+    return { section: 'gallery', normalizedPath: '/gallery' };
   }
   if (cleaned === '/contact' || cleaned === 'contact') {
-    return { section: 'contact' };
+    return { section: 'contact', normalizedPath: '/contact' };
   }
   return {};
 }
@@ -78,14 +86,21 @@ export default function App() {
   }, []);
 
   const handleNavigate = useCallback(
-    (section: NavSectionId) => {
-      const targetHash =
-        section === 'templates'
-          ? `#${nicheTabs.find((t) => t.id === activeNiche)?.slug ?? '/templates'}`
-          : `#/${section}`;
+    (section: NavSectionId, nicheOverride?: TemplateNiche) => {
+      const targetNiche = nicheOverride ?? activeNiche;
+      if (nicheOverride) {
+        setActiveNiche(nicheOverride);
+      }
 
-      if (window.location.hash !== targetHash) {
-        window.history.replaceState(null, '', targetHash);
+      const targetPath =
+        section === 'home'
+          ? '/'
+          : section === 'templates'
+            ? (nicheTabs.find((t) => t.id === targetNiche)?.slug ?? '/templates')
+            : `/${section}`;
+
+      if (window.location.pathname !== targetPath || window.location.hash) {
+        window.history.pushState(null, '', targetPath);
       }
       scrollToSection(section);
     },
@@ -95,21 +110,27 @@ export default function App() {
   const handleSelectNiche = useCallback((niche: TemplateNiche) => {
     setActiveNiche(niche);
     const tab = nicheTabs.find((t) => t.id === niche);
-    if (tab) {
-      window.history.replaceState(null, '', `#${tab.slug}`);
+    if (tab && (window.location.pathname !== tab.slug || window.location.hash)) {
+      window.history.pushState(null, '', tab.slug);
     }
   }, []);
 
-  // Sync initial URL hash & browser hashchange navigation
+  // Sync initial URL path & browser back/forward navigation (also normalizes legacy #/ links)
   useEffect(() => {
-    const syncFromHash = (shouldScroll: boolean) => {
-      const parsed = parseRouteHash(window.location.hash);
+    const syncFromLocation = (shouldScroll: boolean, scrollHomeToo = false) => {
+      const parsed = parseRoutePath(window.location.pathname, window.location.hash);
+      if (
+        parsed.normalizedPath &&
+        (window.location.hash || window.location.pathname !== parsed.normalizedPath)
+      ) {
+        window.history.replaceState(null, '', parsed.normalizedPath);
+      }
       if (parsed.niche) {
         setActiveNiche(parsed.niche);
       }
       if (parsed.section) {
         setActiveSection(parsed.section);
-        if (shouldScroll && parsed.section !== 'home') {
+        if (shouldScroll && (scrollHomeToo || parsed.section !== 'home')) {
           window.requestAnimationFrame(() => {
             document
               .getElementById(parsed.section!)
@@ -119,13 +140,11 @@ export default function App() {
       }
     };
 
-    if (window.location.hash) {
-      syncFromHash(true);
-    }
+    syncFromLocation(true, false);
 
-    const onHashChange = () => syncFromHash(true);
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const onPopState = () => syncFromLocation(true, true);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Keep active navbar link in sync while scrolling
@@ -208,7 +227,7 @@ export default function App() {
         />
       </main>
 
-      <Footer onNavigate={handleNavigate} onSelectNiche={handleSelectNiche} />
+      <Footer onNavigate={handleNavigate} />
 
       {/* Accessible Confirmation Toast */}
       {toastMessage && (

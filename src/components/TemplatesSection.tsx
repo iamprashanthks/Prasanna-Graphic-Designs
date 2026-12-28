@@ -41,7 +41,7 @@ export function TemplatesSection({
   });
 
   const handleCopySlug = () => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${currentNicheTab.slug}`;
+    const shareUrl = `${window.location.origin}${currentNicheTab.slug}`;
     navigator.clipboard?.writeText(shareUrl).catch(() => {});
     setCopiedSlug(true);
     window.setTimeout(() => setCopiedSlug(false), 1800);

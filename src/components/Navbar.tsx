@@ -9,11 +9,11 @@ interface NavbarProps {
 }
 
 const navItems: { id: NavSectionId; label: string; href: string }[] = [
-  { id: 'home', label: 'Home', href: '#/home' },
-  { id: 'projects', label: 'Projects', href: '#/projects' },
-  { id: 'gallery', label: 'Gallery', href: '#/gallery' },
-  { id: 'templates', label: 'Templates', href: '#/templates' },
-  { id: 'contact', label: 'Contact', href: '#/contact' },
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'projects', label: 'Projects', href: '/projects' },
+  { id: 'gallery', label: 'Gallery', href: '/gallery' },
+  { id: 'templates', label: 'Templates', href: '/templates' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
 ];
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
@@ -29,7 +29,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line studio wordmark */}
         <a
-          href="#/home"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');

@@ -4,7 +4,7 @@
  * ============================================================================
  * Easily add, edit, or update pricing and payment links here.
  *
- * Niche slugs sync directly with clean hash routes:
+ * Niche slugs sync directly with clean URL routes:
  * - 'all'          -> /templates
  * - 'education'    -> /templates/education
  * - 'finance'      -> /templates/finance

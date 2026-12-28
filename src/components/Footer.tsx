@@ -2,14 +2,12 @@ import type { TemplateNiche } from '../data/templates';
 import type { NavSectionId } from './Navbar';
 
 interface FooterProps {
-  onNavigate: (section: NavSectionId) => void;
-  onSelectNiche: (niche: TemplateNiche) => void;
+  onNavigate: (section: NavSectionId, niche?: TemplateNiche) => void;
 }
 
-export function Footer({ onNavigate, onSelectNiche }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   const handleTemplateQuickLink = (niche: TemplateNiche) => {
-    onSelectNiche(niche);
-    onNavigate('templates');
+    onNavigate('templates', niche);
   };
 
   return (
@@ -19,7 +17,7 @@ export function Footer({ onNavigate, onSelectNiche }: FooterProps) {
           {/* Column 1: Brand & tagline */}
           <div>
             <a
-              href="#/home"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home');
@@ -40,16 +38,16 @@ export function Footer({ onNavigate, onSelectNiche }: FooterProps) {
             <ul className="space-y-2 text-sm text-slate-600">
               {(
                 [
-                  { id: 'home', label: 'Home' },
-                  { id: 'projects', label: 'Live Web Projects' },
-                  { id: 'gallery', label: 'Design Gallery' },
-                  { id: 'templates', label: 'Digital Templates' },
-                  { id: 'contact', label: 'Contact & Inquiries' },
+                  { id: 'home', label: 'Home', href: '/' },
+                  { id: 'projects', label: 'Live Web Projects', href: '/projects' },
+                  { id: 'gallery', label: 'Design Gallery', href: '/gallery' },
+                  { id: 'templates', label: 'Digital Templates', href: '/templates' },
+                  { id: 'contact', label: 'Contact & Inquiries', href: '/contact' },
                 ] as const
               ).map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#/${link.id}`}
+                    href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(link.id);
@@ -69,40 +67,52 @@ export function Footer({ onNavigate, onSelectNiche }: FooterProps) {
               <p className="text-sm font-semibold text-slate-900 mb-3">Popular Collections</p>
               <ul className="space-y-2 text-sm text-slate-600">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => handleTemplateQuickLink('finance')}
-                    className="hover:text-blue-600 transition-colors cursor-pointer"
+                  <a
+                    href="/templates/finance"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTemplateQuickLink('finance');
+                    }}
+                    className="hover:text-blue-600 transition-colors"
                   >
                     Finance Spreadsheets
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => handleTemplateQuickLink('education')}
-                    className="hover:text-blue-600 transition-colors cursor-pointer"
+                  <a
+                    href="/templates/education"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTemplateQuickLink('education');
+                    }}
+                    className="hover:text-blue-600 transition-colors"
                   >
                     Education Workspaces
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => handleTemplateQuickLink('creator')}
-                    className="hover:text-blue-600 transition-colors cursor-pointer"
+                  <a
+                    href="/templates/creator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTemplateQuickLink('creator');
+                    }}
+                    className="hover:text-blue-600 transition-colors"
                   >
                     Creator Systems &amp; Icons
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => handleTemplateQuickLink('websites')}
-                    className="hover:text-blue-600 transition-colors cursor-pointer"
+                  <a
+                    href="/websites"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTemplateQuickLink('websites');
+                    }}
+                    className="hover:text-blue-600 transition-colors"
                   >
                     HTML Website Kits
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
