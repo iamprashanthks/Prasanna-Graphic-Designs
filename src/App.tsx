@@ -18,6 +18,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { TemplatesSection } from './components/TemplatesSection';
 import type { GalleryItem } from './data/gallery';
 import { nicheTabs, type TemplateNiche, type TemplateProduct } from './data/templates';
+import { trackPageView } from './lib/analytics';
 
 function parseRoutePath(pathname: string, hash = ''): {
   section?: NavSectionId;
@@ -31,16 +32,20 @@ function parseRoutePath(pathname: string, hash = ''): {
   if (cleaned === '/' || cleaned === '/home' || cleaned === 'home') {
     return { section: 'home', normalizedPath: '/' };
   }
-  if (cleaned === '/websites' || cleaned === 'websites') {
-    return { section: 'templates', niche: 'websites', normalizedPath: '/websites' };
-  }
   if (cleaned.startsWith('/templates/')) {
     const slugNiche = cleaned.replace('/templates/', '') as TemplateNiche;
-    const matchedTab = nicheTabs.find((t) => t.id === slugNiche);
+    const matchedTab = nicheTabs.find((t) => t.id === slugNiche && t.id !== 'all');
+    if (matchedTab) {
+      return {
+        section: 'templates',
+        niche: matchedTab.id,
+        normalizedPath: matchedTab.slug,
+      };
+    }
     return {
       section: 'templates',
-      niche: matchedTab ? matchedTab.id : 'all',
-      normalizedPath: matchedTab ? matchedTab.slug : '/templates',
+      niche: 'all',
+      normalizedPath: '/templates',
     };
   }
   if (cleaned === '/templates' || cleaned === 'templates') {
@@ -101,6 +106,7 @@ export default function App() {
 
       if (window.location.pathname !== targetPath || window.location.hash) {
         window.history.pushState(null, '', targetPath);
+        trackPageView(targetPath);
       }
       scrollToSection(section);
     },
@@ -112,6 +118,7 @@ export default function App() {
     const tab = nicheTabs.find((t) => t.id === niche);
     if (tab && (window.location.pathname !== tab.slug || window.location.hash)) {
       window.history.pushState(null, '', tab.slug);
+      trackPageView(tab.slug);
     }
   }, []);
 
@@ -125,6 +132,7 @@ export default function App() {
       ) {
         window.history.replaceState(null, '', parsed.normalizedPath);
       }
+      trackPageView(parsed.normalizedPath ?? window.location.pathname);
       if (parsed.niche) {
         setActiveNiche(parsed.niche);
       }

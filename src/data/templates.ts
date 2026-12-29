@@ -2,43 +2,45 @@
  * ============================================================================
  * DIGITAL TEMPLATES & PRODUCTS MARKETPLACE CATALOG
  * ============================================================================
- * Easily add, edit, or update pricing and payment links here.
+ * Sample storefront catalog for Prasanna Graphic Designs.
+ * Add, edit, or reorder products here and manage external Gumroad (USD) /
+ * Razorpay (INR/UPI) URLs in `src/config/checkout.ts`.
  *
- * Niche slugs sync directly with clean URL routes:
+ * Active category routes:
  * - 'all'          -> /templates
- * - 'education'    -> /templates/education
  * - 'finance'      -> /templates/finance
+ * - 'education'    -> /templates/education
  * - 'productivity' -> /templates/productivity
  * - 'creator'      -> /templates/creator
- * - 'websites'     -> /websites
  *
- * To connect live payment checkouts, replace '#' in `razorpayUrl` or
- * `gumroadUrl` with your live Razorpay Payment Page or Gumroad product URL.
+ * SECURITY RULE:
+ * Never place Google Sheets `/copy` links or private asset URLs in this file.
+ * Fulfill files strictly through Gumroad or Razorpay post-purchase delivery.
  */
+
+import { checkoutConfig } from '../config/checkout';
 
 export type TemplateNiche =
   | 'all'
-  | 'education'
   | 'finance'
+  | 'education'
   | 'productivity'
-  | 'creator'
-  | 'websites';
+  | 'creator';
 
 export type TemplateFormat =
   | 'All Formats'
-  | 'Excel'
-  | 'Notion'
+  | 'Spreadsheet'
   | 'Word'
-  | 'Website'
   | 'Icons'
-  | 'Markdown';
+  | 'Markdown'
+  | 'Workspace';
 
 export type TemplatePreviewKey =
-  | 'family-budget'
+  | 'finflow'
   | 'payoff-os'
+  | 'taxflow'
   | 'social-icons'
   | 'solo-founder-ai'
-  | 'html-portfolio'
   | 'student-os'
   | 'proposal-word'
   | 'weekly-focus';
@@ -67,61 +69,78 @@ export interface TemplateProduct {
 
 export const nicheTabs: NicheTab[] = [
   { id: 'all', label: 'All', slug: '/templates' },
-  { id: 'education', label: 'Education', slug: '/templates/education' },
   { id: 'finance', label: 'Finance', slug: '/templates/finance' },
+  { id: 'education', label: 'Education', slug: '/templates/education' },
   { id: 'productivity', label: 'Productivity', slug: '/templates/productivity' },
   { id: 'creator', label: 'Creator', slug: '/templates/creator' },
-  { id: 'websites', label: 'Websites', slug: '/websites' },
 ];
 
 export const formatFilters: TemplateFormat[] = [
   'All Formats',
-  'Excel',
-  'Notion',
+  'Spreadsheet',
+  'Workspace',
   'Word',
-  'Website',
   'Icons',
   'Markdown',
 ];
 
 export const templates: TemplateProduct[] = [
   {
-    id: 'monthly-family-budget',
-    title: 'Monthly Family Budget & Savings Tracker',
+    id: 'finflow',
+    title: 'FinFlow — Personal Cashflow & Budget OS',
     description:
-      'Automated household income, expense, and savings-rate spreadsheet with clean monthly summaries and zero formula friction.',
+      'Sample finance template for automated monthly income, expense, SIP allocation, and savings-rate dashboards with zero formula friction.',
     niche: 'finance',
     categoryLabel: 'Finance',
-    format: 'Excel',
-    priceInr: '₹149',
-    priceUsd: '$5',
-    razorpayUrl: '#',
-    gumroadUrl: '#',
-    highlights: [
-      '12-month automated summary dashboard',
-      'Fixed, variable & emergency fund split',
-      'Works in Microsoft Excel & Google Sheets',
-    ],
-    previewKey: 'family-budget',
-  },
-  {
-    id: 'payoff-os-debt-tracker',
-    title: 'PayOff OS — Smart EMI & Debt Freedom Tracker',
-    description:
-      'Compare snowball vs. avalanche payoff schedules, simulate extra prepayments, and visualize your exact debt-free date.',
-    niche: 'finance',
-    categoryLabel: 'Finance',
-    format: 'Excel',
+    format: 'Spreadsheet',
     priceInr: '₹199',
     priceUsd: '$7',
-    razorpayUrl: '#',
-    gumroadUrl: '#',
+    razorpayUrl: checkoutConfig.finflow.razorpayUrl,
+    gumroadUrl: checkoutConfig.finflow.gumroadUrl,
+    highlights: [
+      '12-month automated cashflow & savings dashboard',
+      'Fixed, variable & emergency fund allocation',
+      'Delivered securely via checkout confirmation',
+    ],
+    previewKey: 'finflow',
+  },
+  {
+    id: 'payoff-os',
+    title: 'PayOff OS — Smart EMI & Debt Freedom Tracker',
+    description:
+      'Sample debt payoff template to compare snowball vs. avalanche schedules, simulate extra prepayments, and map your debt-free date.',
+    niche: 'finance',
+    categoryLabel: 'Finance',
+    format: 'Spreadsheet',
+    priceInr: '₹199',
+    priceUsd: '$7',
+    razorpayUrl: checkoutConfig['payoff-os'].razorpayUrl,
+    gumroadUrl: checkoutConfig['payoff-os'].gumroadUrl,
     highlights: [
       'Home loan, car EMI & credit card planner',
-      'Prepayment interest savings calculator',
-      'Clean printable amortization schedule',
+      'Prepayment interest savings simulator',
+      'Printable monthly amortization schedule',
     ],
     previewKey: 'payoff-os',
+  },
+  {
+    id: 'taxflow',
+    title: 'TaxFlow — Annual Tax & Deduction Organizer',
+    description:
+      'Sample tax-prep spreadsheet to track freelance invoices, quarterly estimates, eligible deductions, and year-end filing summaries.',
+    niche: 'finance',
+    categoryLabel: 'Finance',
+    format: 'Spreadsheet',
+    priceInr: '₹249',
+    priceUsd: '$9',
+    razorpayUrl: checkoutConfig.taxflow.razorpayUrl,
+    gumroadUrl: checkoutConfig.taxflow.gumroadUrl,
+    highlights: [
+      'Income, TDS & deductible expense ledger',
+      'Old vs. new regime comparison summary',
+      'Ready-to-share accountant export sheet',
+    ],
+    previewKey: 'taxflow',
   },
   {
     id: '500-social-media-icons',
@@ -134,8 +153,8 @@ export const templates: TemplateProduct[] = [
     priceInr: 'Free',
     priceUsd: '$7',
     isFree: false,
-    razorpayUrl: '#',
-    gumroadUrl: '#',
+    razorpayUrl: checkoutConfig['500-social-media-icons'].razorpayUrl,
+    gumroadUrl: checkoutConfig['500-social-media-icons'].gumroadUrl,
     highlights: [
       'SVG + transparent PNG in 24px & 48px grids',
       'Consistent 1.75px stroke geometry',
@@ -153,34 +172,14 @@ export const templates: TemplateProduct[] = [
     format: 'Markdown',
     priceInr: '₹499',
     priceUsd: '$19',
-    razorpayUrl: '#',
-    gumroadUrl: 'https://prashanth8.gumroad.com/l/solo-founders-ai-os',
+    razorpayUrl: checkoutConfig['solo-founders-ai-os'].razorpayUrl,
+    gumroadUrl: checkoutConfig['solo-founders-ai-os'].gumroadUrl,
     highlights: [
-      'Ready for Obsidian, Notion & local folders',
+      'Portable plain Markdown folder structure',
       'Product, marketing & SOP workflow templates',
       'Lifetime updates included',
     ],
     previewKey: 'solo-founder-ai',
-  },
-  {
-    id: 'free-html-portfolio-templates',
-    title: 'Free HTML Portfolio Templates',
-    description:
-      'Lightweight, zero-dependency HTML and Tailwind CSS starter kits for designers, developers, and freelancers launching fast.',
-    niche: 'websites',
-    categoryLabel: 'Portfolio',
-    format: 'Website',
-    priceInr: 'Free',
-    priceUsd: 'Free',
-    isFree: true,
-    razorpayUrl: '#',
-    gumroadUrl: '#',
-    highlights: [
-      'Responsive desktop & mobile grid layouts',
-      'Clean semantic HTML with easy JSON edits',
-      'Deploy free on GitHub Pages or Vercel',
-    ],
-    previewKey: 'html-portfolio',
   },
   {
     id: 'student-os-workspace',
@@ -189,15 +188,15 @@ export const templates: TemplateProduct[] = [
       'All-in-one semester dashboard for lecture notes, exam revision trackers, assignment deadlines, and GPA monitoring.',
     niche: 'education',
     categoryLabel: 'Education',
-    format: 'Notion',
+    format: 'Workspace',
     priceInr: '₹199',
     priceUsd: '$7',
-    razorpayUrl: '#',
-    gumroadUrl: '#',
+    razorpayUrl: checkoutConfig['student-os-workspace'].razorpayUrl,
+    gumroadUrl: checkoutConfig['student-os-workspace'].gumroadUrl,
     highlights: [
       'Course hub with spaced-repetition tracker',
       'Deadline calendar & study session log',
-      'One-click duplicate into your Notion account',
+      'Instant post-purchase setup instructions',
     ],
     previewKey: 'student-os',
   },
@@ -211,8 +210,8 @@ export const templates: TemplateProduct[] = [
     format: 'Word',
     priceInr: '₹149',
     priceUsd: '$5',
-    razorpayUrl: '#',
-    gumroadUrl: '#',
+    razorpayUrl: checkoutConfig['client-proposal-word-kit'].razorpayUrl,
+    gumroadUrl: checkoutConfig['client-proposal-word-kit'].gumroadUrl,
     highlights: [
       'A4 & US Letter print-ready DOCX layouts',
       'Editable pricing tables & milestone charts',
@@ -224,18 +223,18 @@ export const templates: TemplateProduct[] = [
     id: 'weekly-focus-planner-notion',
     title: 'Weekly Focus & Deep Work Planner',
     description:
-      'Minimal Notion planning system to map quarterly goals into calm daily priorities, time blocks, and Friday reviews.',
+      'Minimal planning system to map quarterly goals into calm daily priorities, time blocks, and Friday reviews.',
     niche: 'productivity',
     categoryLabel: 'Productivity',
-    format: 'Notion',
+    format: 'Workspace',
     priceInr: '₹149',
     priceUsd: '$5',
-    razorpayUrl: '#',
-    gumroadUrl: '#',
+    razorpayUrl: checkoutConfig['weekly-focus-planner-notion'].razorpayUrl,
+    gumroadUrl: checkoutConfig['weekly-focus-planner-notion'].gumroadUrl,
     highlights: [
       'Daily top-3 priority focus view',
       'Weekly reflection & bottleneck review',
-      'Zero clutter mobile-friendly dashboard',
+      'Zero-clutter mobile-friendly dashboard',
     ],
     previewKey: 'weekly-focus',
   },

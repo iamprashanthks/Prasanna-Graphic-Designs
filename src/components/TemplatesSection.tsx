@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Copy, ExternalLink, X } from 'lucide-react';
 import { useState } from 'react';
+import { isLiveCheckoutUrl } from '../config/checkout';
 import {
   formatFilters,
   nicheTabs,
@@ -8,6 +9,7 @@ import {
   type TemplateNiche,
   type TemplateProduct,
 } from '../data/templates';
+import { trackEvent } from '../lib/analytics';
 import { TemplatePreview } from './TemplatePreview';
 
 interface TemplatesSectionProps {
@@ -171,10 +173,8 @@ export function TemplatesSection({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredTemplates.map((product) => {
-              const hasLiveRazorpay =
-                product.razorpayUrl && product.razorpayUrl !== '#';
-              const hasLiveGumroad =
-                product.gumroadUrl && product.gumroadUrl !== '#';
+              const hasLiveRazorpay = isLiveCheckoutUrl(product.razorpayUrl);
+              const hasLiveGumroad = isLiveCheckoutUrl(product.gumroadUrl);
 
               return (
                 <article
@@ -222,6 +222,12 @@ export function TemplatesSection({
                           href={product.razorpayUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent('checkout_click', {
+                              product: product.id,
+                              gateway: 'razorpay',
+                            })
+                          }
                           className="inline-flex items-center justify-center gap-1 px-3 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
                         >
                           Buy in India (Razorpay)
@@ -230,9 +236,13 @@ export function TemplatesSection({
                       ) : (
                         <button
                           type="button"
-                          onClick={() =>
-                            setCheckoutModal({ product, gateway: 'Razorpay' })
-                          }
+                          onClick={() => {
+                            trackEvent('checkout_preview', {
+                              product: product.id,
+                              gateway: 'razorpay',
+                            });
+                            setCheckoutModal({ product, gateway: 'Razorpay' });
+                          }}
                           className="inline-flex items-center justify-center px-3 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                         >
                           Buy in India (Razorpay)
@@ -244,6 +254,12 @@ export function TemplatesSection({
                           href={product.gumroadUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent('checkout_click', {
+                              product: product.id,
+                              gateway: 'gumroad',
+                            })
+                          }
                           className="inline-flex items-center justify-center gap-1 px-3 py-2.5 text-xs font-semibold text-slate-900 bg-white border border-slate-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white rounded-lg transition-colors whitespace-nowrap"
                         >
                           Buy Globally (Gumroad)
@@ -252,9 +268,13 @@ export function TemplatesSection({
                       ) : (
                         <button
                           type="button"
-                          onClick={() =>
-                            setCheckoutModal({ product, gateway: 'Gumroad' })
-                          }
+                          onClick={() => {
+                            trackEvent('checkout_preview', {
+                              product: product.id,
+                              gateway: 'gumroad',
+                            });
+                            setCheckoutModal({ product, gateway: 'Gumroad' });
+                          }}
                           className="inline-flex items-center justify-center px-3 py-2.5 text-xs font-semibold text-slate-900 bg-white border border-slate-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                         >
                           Buy Globally (Gumroad)
@@ -333,9 +353,10 @@ export function TemplatesSection({
               </div>
 
               <p className="text-xs text-slate-500 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-3.5">
-                Direct {checkoutModal.gateway} checkout link can be connected anytime in the
-                template catalog. Meanwhile, you can request an instant download link or UPI
-                payment invoice directly from Prasanna Graphic Designs below.
+                Direct {checkoutModal.gateway} checkout link can be connected in{' '}
+                <code className="font-mono text-slate-700">src/config/checkout.ts</code>.
+                Fulfillment is handled strictly via external checkout confirmation—or you can
+                request an invoice directly below.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-2.5">
@@ -349,11 +370,11 @@ export function TemplatesSection({
                   className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer"
                 >
                   {checkoutModal.product.isFree
-                    ? 'Request Free Download Link'
-                    : `Get Instant ${checkoutModal.gateway} Link`}
+                    ? 'Request Free Download Info'
+                    : `Request ${checkoutModal.gateway} Checkout Link`}
                 </button>
 
-                {checkoutModal.product.gumroadUrl !== '#' &&
+                {isLiveCheckoutUrl(checkoutModal.product.gumroadUrl) &&
                   checkoutModal.gateway === 'Razorpay' && (
                     <a
                       href={checkoutModal.product.gumroadUrl}

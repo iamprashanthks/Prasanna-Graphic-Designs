@@ -92,6 +92,18 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a
+                    href="/templates/productivity"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTemplateQuickLink('productivity');
+                    }}
+                    className="hover:text-blue-600 transition-colors"
+                  >
+                    Productivity Systems
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/templates/creator"
                     onClick={(e) => {
                       e.preventDefault();
@@ -100,18 +112,6 @@ export function Footer({ onNavigate }: FooterProps) {
                     className="hover:text-blue-600 transition-colors"
                   >
                     Creator Systems &amp; Icons
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/websites"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleTemplateQuickLink('websites');
-                    }}
-                    className="hover:text-blue-600 transition-colors"
-                  >
-                    HTML Website Kits
                   </a>
                 </li>
               </ul>

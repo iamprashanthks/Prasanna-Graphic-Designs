@@ -28,7 +28,7 @@ const highlights: {
     },
     {
       title: 'Ready-to-Use Templates',
-      subtitle: 'Excel, Word, Notion, Website kits',
+      subtitle: 'Finance, Education, Productivity & Creator',
       target: 'templates',
       icon: LayoutTemplate,
     },
@@ -52,8 +52,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              From brochures, posters, and brand visuals to ready-to-use Excel, Notion, and
-              website templates—crafted with clarity since 2020.
+              From brochures, posters, and brand visuals to ready-to-use finance, education,
+              productivity, and creator templates—crafted with clarity since 2020.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">

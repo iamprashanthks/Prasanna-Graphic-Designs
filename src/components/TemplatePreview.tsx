@@ -1,7 +1,6 @@
 import {
   Camera,
   CheckSquare,
-  FileCode2,
   Globe,
   Heart,
   Mail,
@@ -25,10 +24,10 @@ export function TemplatePreview({ previewKey }: TemplatePreviewProps) {
       aria-hidden="true"
       className="aspect-[4/3] w-full overflow-hidden bg-slate-50 border-b border-slate-200 p-4 sm:p-5 flex items-center justify-center select-none"
     >
-      {previewKey === 'family-budget' && (
+      {previewKey === 'finflow' && (
         <div className="w-full h-full bg-white rounded-lg border border-slate-200 p-3 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-            <span className="text-[10px] font-bold text-slate-900">Family_Budget_2026.xlsx</span>
+            <span className="text-[10px] font-bold text-slate-900">FinFlow · Cashflow OS</span>
             <span className="text-[9px] font-mono text-emerald-700 font-medium tabular-nums">
               +34% Saved
             </span>
@@ -68,6 +67,41 @@ export function TemplatePreview({ previewKey }: TemplatePreviewProps) {
               <span>SIP &amp; Reserve</span>
               <span className="text-right text-blue-600 font-semibold">₹42,600</span>
               <span className="text-right text-blue-600">34%</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {previewKey === 'taxflow' && (
+        <div className="w-full h-full bg-white rounded-lg border border-slate-200 p-3 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span className="text-[10px] font-bold text-slate-900">TaxFlow · FY Summary</span>
+            <span className="text-[9px] font-mono text-blue-600 font-semibold">FY 2026–27</span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 my-2">
+            <div className="rounded bg-slate-50 border border-slate-200/80 p-2">
+              <div className="text-[8px] text-slate-500">Gross Receipts</div>
+              <div className="text-[11px] font-mono font-bold text-slate-900 tabular-nums">
+                ₹14,80,000
+              </div>
+            </div>
+            <div className="rounded bg-emerald-50 border border-emerald-200/80 p-2">
+              <div className="text-[8px] text-emerald-700">Deductions Logged</div>
+              <div className="text-[11px] font-mono font-bold text-emerald-700 tabular-nums">
+                ₹2,45,000
+              </div>
+            </div>
+          </div>
+          <div className="space-y-1 text-[8px] font-mono text-slate-600 tabular-nums">
+            <div className="grid grid-cols-3 border-b border-slate-100 pb-0.5">
+              <span>TDS Credit</span>
+              <span className="text-right">₹48,200</span>
+              <span className="text-right text-emerald-600">Matched</span>
+            </div>
+            <div className="grid grid-cols-3">
+              <span>Est. Regime Delta</span>
+              <span className="text-right text-blue-600 font-semibold">-₹19,400</span>
+              <span className="text-right text-blue-600">New</span>
             </div>
           </div>
         </div>
@@ -147,38 +181,7 @@ export function TemplatePreview({ previewKey }: TemplatePreviewProps) {
               </div>
             </div>
             <div className="rounded bg-slate-50 border border-slate-200/80 p-2 text-[8px] font-mono text-slate-600">
-              Obsidian · Notion · Plain .md
-            </div>
-          </div>
-        </div>
-      )}
-
-      {previewKey === 'html-portfolio' && (
-        <div className="w-full h-full bg-white rounded-lg border border-slate-200 overflow-hidden flex flex-col shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-          <div className="px-3 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <div className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
-            </div>
-            <span className="text-[8px] font-mono text-slate-500 flex items-center gap-1">
-              <FileCode2 className="w-3 h-3 text-blue-600" />
-              index.html
-            </span>
-          </div>
-          <div className="p-3 flex-1 flex flex-col justify-between">
-            <div className="space-y-1.5">
-              <div className="h-2.5 w-28 bg-slate-900 rounded-xs" />
-              <div className="h-1.5 w-40 bg-slate-200 rounded-xs" />
-              <div className="pt-1 flex gap-1.5">
-                <div className="h-4 w-14 rounded-xs bg-blue-600" />
-                <div className="h-4 w-14 rounded-xs border border-slate-300" />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5 pt-2">
-              <div className="h-10 rounded bg-slate-100 border border-slate-200/80" />
-              <div className="h-10 rounded bg-slate-100 border border-slate-200/80" />
-              <div className="h-10 rounded bg-blue-50 border border-blue-100" />
+              Obsidian · Plain .md · Local Folders
             </div>
           </div>
         </div>
@@ -212,8 +215,8 @@ export function TemplatePreview({ previewKey }: TemplatePreviewProps) {
             </div>
           </div>
           <div className="text-[8px] text-slate-500 flex justify-between">
-            <span>Notion Workspace Template</span>
-            <span>1-Click Duplicate</span>
+            <span>Education Workspace Template</span>
+            <span>Ready to Import</span>
           </div>
         </div>
       )}
